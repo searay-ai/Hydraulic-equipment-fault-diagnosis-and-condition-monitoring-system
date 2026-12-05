@@ -1,0 +1,8 @@
+/.idea/
+__pycache__/
+*.pyc
+/.venv/
+/data/raw/
+/data/manifest.csv
+/condition+monitoring+of+hydraulic+systems.zip
+/*.docx
