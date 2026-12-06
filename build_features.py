@@ -77,7 +77,7 @@ def read_channel_features(path, sample_rate, source_rows):
                 continue
             tokens = line.split()
             if len(tokens) != expected_samples:
-                raise ValueError(f"文件名: {path.name} 原始行号: {row_index}")
+                raise ValueError(f"采样点数校验失败，文件名: {path.name} 原始行号: {row_index}")
             values = []
             for token in tokens:
                 try:
@@ -114,7 +114,22 @@ def build_feature_rows(data_dir, source_rows):
     #    为完整输入追加 len(MISSING_COLUMNS) 个 0，再用 .append() 把
     #    这一行加入 feature_rows。缺失标记全部放在统计特征之后。
     # 5. 返回 feature_rows，删除下面的占位代码。
-    raise NotImplementedError("请完成 TODO 2：拼接 14 路特征")
+    stats_by_row = {}
+    for source_row in source_rows:
+        stats_by_row[source_row] = []
+    for channel, sample_rate in CHANNEL_RATES.items():
+        path = data_dir / f"{channel}.txt"
+        channel_features = read_channel_features(path, sample_rate, source_rows)
+        for source_row in source_rows:
+            stats_by_row[source_row].extend(channel_features[source_row])
+    feature_rows = []
+    for source_row in source_rows:
+        stats = stats_by_row[source_row]
+        if len(stats) !=len(STAT_COLUMNS):
+            raise ValueError(f"特征长度校验失败：source_row= {source_row}")
+        missing_flags = [0] * len(MISSING_COLUMNS)
+        feature_rows.append(stats + missing_flags)
+    return feature_rows
 
 
 def write_features(path, source_rows, feature_rows):
