@@ -40,7 +40,11 @@ def load_first_cycle(path, sample_rate):
         )
     values = []
     for token in tokens:
-        values.append(float(token))
+        try:
+            value = float(token)
+        except ValueError as exc:
+            raise ValueError(f"{path.name} 第一行的 {token!r} 无法转换为数字") from exc
+        values.append(value)
     samples = np.asarray(values, dtype=float)
     if not np.isfinite(samples).all():
         raise ValueError(f"{path.name} 第一行含有 NaN 或 Inf")
@@ -65,7 +69,14 @@ def linear_slope(samples, sample_rate):
     #    新建 denominator，对 centered_time 的每个元素平方后求和。
     #    用 numerator 除以 denominator 得到斜率，返回这个值。
     #    写完后删除占位代码。
-    raise NotImplementedError("请完成 TODO 3：计算线性趋势")
+    time_seconds = np.arange(samples.size) / sample_rate
+    if np.max(samples) - np.min(samples) <= 1e-12:
+        return 0.0
+    centered_time = time_seconds - np.mean(time_seconds)
+    centered_samples = samples - np.mean(samples)
+    numerator = np.sum(centered_time * centered_samples)
+    denominator = np.sum(centered_time ** 2)
+    return numerator / denominator
 
 
 def extract_channel_features(samples, sample_rate):
@@ -87,7 +98,14 @@ def extract_channel_features(samples, sample_rate):
     # 3. 将 samples 和 sample_rate 传给 linear_slope，把返回值存为 slope。
     # 4. 按 FEATURE_NAMES 的顺序返回六个值组成的元组，方便下方打印。
     #    写完后删除占位代码。TODO 3 未完成时，调用会停在斜率函数。
-    raise NotImplementedError("请完成 TODO 2：计算基础统计量")
+    mean = np.mean(samples)
+    std = np.std(samples)
+    minimum = np.min(samples)
+    maximum = np.max(samples)
+    squared_samples = np.mean(samples ** 2)
+    rms = np.sqrt(squared_samples)
+    slope = linear_slope(samples, sample_rate)
+    return mean, std, minimum, maximum, rms, slope
 
 
 def check_feature_examples():
