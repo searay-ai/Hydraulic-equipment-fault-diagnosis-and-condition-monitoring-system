@@ -1,0 +1,6 @@
+source_row,component,true_label,pred_10s,pred_30s,pred_60s
+364,valve,90,90,80,80
+365,valve,90,90,100,100
+9,accumulator,130,90,90,90
+10,accumulator,130,90,90,90
+0,cooler,3,100,100,100
