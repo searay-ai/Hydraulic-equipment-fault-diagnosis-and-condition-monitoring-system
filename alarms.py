@@ -27,4 +27,22 @@ def update_alarms(levels, seconds, previous_levels, events):
     # 5. 循环结束后返回 new_alarms，删除下面的占位代码。
     #    自测：泵在 10/30/60 秒依次为 1、1、2。只应在 30 秒新发一次告警，
     #    first_level 为 1，final_level 为 2，updates 中有一次 60 秒的等级更新。
-    raise NotImplementedError("请完成 alarms.py 的 TODO 3：更新周期告警")
+    new_alarms = []
+    for component, level in levels.items():
+        normal_level = NORMAL_LEVELS[component]
+        previous_level = previous_levels.get(component)
+        if component in events:
+            event = events[component]
+            if level != event["final_level"]:
+                event["updates"].append({"seconds": seconds, "level": level})
+                event["final_level"] = level
+        elif level != normal_level and level == previous_level:
+            events[component] = {
+                "first_seconds": seconds,
+                "first_level": level,
+                "final_level": level,
+                "updates": [],
+            }
+            new_alarms.append(component)
+        previous_levels[component] = level
+    return new_alarms
