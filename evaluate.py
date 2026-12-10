@@ -1,4 +1,4 @@
-"""在固定测试集上批量评测无扰动诊断与正式告警。"""
+"""在固定测试集上批量评测诊断与正式告警。"""
 
 import argparse
 from contextlib import ExitStack
@@ -220,6 +220,10 @@ def write_outputs(output_dir, predictions, alarms, metrics):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--variant", choices=SEGMENTS_BY_VARIANT, default="b0")
+    parser.add_argument(
+        "--condition", choices=("clean", "mask_fs1"), default="clean",
+        help="clean 使用完整信号，mask_fs1 在整个周期屏蔽 FS1",
+    )
     parser.add_argument("--data", type=Path, default=Path("data/raw"))
     parser.add_argument("--manifest", type=Path, default=Path("data/manifest.csv"))
     parser.add_argument("--models", type=Path, default=Path("artifacts"))
@@ -233,15 +237,20 @@ def main():
     suffix = "_debug" if args.limit is not None else ""
     if args.predictions_only:
         suffix += "_predictions"
-    output_dir = args.output_dir or Path("artifacts") / f"test_{args.variant}_clean{suffix}"
+    output_dir = args.output_dir or Path("artifacts") / f"test_{args.variant}_{args.condition}{suffix}"
     try:
         cycles = load_test_cycles(args.manifest)
         bundles = load_models(args.models, args.variant)
         if args.limit is not None:
             cycles = cycles.head(args.limit)
-        print(f"{args.variant} 原始输入，待评测测试周期数：{len(cycles)}。", flush=True)
+        condition_name = "原始输入" if args.condition == "clean" else "屏蔽 FS1"
+        print(f"{args.variant} {condition_name}，待评测测试周期数：{len(cycles)}。", flush=True)
         rows, alarms = [], []
         for source_row, signals in iter_test_signals(args.data, cycles.index):
+            if args.condition == "mask_fs1":
+                # 在截取三个前缀前屏蔽整路信号，由已有逻辑补偿缺失特征。
+                signals = signals.copy()
+                signals.pop("FS1")
             cycle_rows, cycle_alarms = evaluate_cycle(cycles.loc[source_row], signals, bundles, args.variant)
             rows.extend(cycle_rows)
             alarms.extend(cycle_alarms)
@@ -258,7 +267,7 @@ def main():
         metrics = None
         if not args.predictions_only:
             metrics = {
-                "variant": args.variant, "condition": "clean", "split": "test",
+                "variant": args.variant, "condition": args.condition, "split": "test",
                 "cycle_count": len(cycles), "limited": args.limit is not None,
                 "diagnosis": {},
             }
