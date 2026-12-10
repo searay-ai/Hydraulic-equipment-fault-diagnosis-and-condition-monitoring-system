@@ -1,0 +1,1028 @@
+{
+  "variant": "b0",
+  "condition": "noise_005",
+  "split": "test",
+  "cycle_count": 2,
+  "limited": true,
+  "diagnosis": {
+    "10": {
+      "overall": {
+        "cycle_count": 2,
+        "by_component": {
+          "cooler": {
+            "labels": [
+              100,
+              20,
+              3
+            ],
+            "sample_count": 2,
+            "macro_f1": 0.3333333333333333,
+            "recalls": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          "valve": {
+            "labels": [
+              100,
+              90,
+              80,
+              73
+            ],
+            "sample_count": 2,
+            "macro_f1": 0.25,
+            "recalls": [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "pump": {
+            "labels": [
+              0,
+              1,
+              2
+            ],
+            "sample_count": 2,
+            "macro_f1": 0.3333333333333333,
+            "recalls": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          "accumulator": {
+            "labels": [
+              130,
+              115,
+              100,
+              90
+            ],
+            "sample_count": 2,
+            "macro_f1": 0.25,
+            "recalls": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "mean_macro_f1": 0.29166666666666663,
+        "joint_accuracy": 1.0,
+        "abnormal_localization": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "healthy_cycles": {
+          "false_positives": 0,
+          "sample_count": 0
+        }
+      },
+      "by_stable_flag": {
+        "0": {
+          "cycle_count": 2,
+          "by_component": {
+            "cooler": {
+              "labels": [
+                100,
+                20,
+                3
+              ],
+              "sample_count": 2,
+              "macro_f1": 0.3333333333333333,
+              "recalls": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "valve": {
+              "labels": [
+                100,
+                90,
+                80,
+                73
+              ],
+              "sample_count": 2,
+              "macro_f1": 0.25,
+              "recalls": [
+                0.0,
+                0.0,
+                1.0,
+                0.0
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "pump": {
+              "labels": [
+                0,
+                1,
+                2
+              ],
+              "sample_count": 2,
+              "macro_f1": 0.3333333333333333,
+              "recalls": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "accumulator": {
+              "labels": [
+                130,
+                115,
+                100,
+                90
+              ],
+              "sample_count": 2,
+              "macro_f1": 0.25,
+              "recalls": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "confusion_matrix": [
+                [
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          "mean_macro_f1": 0.29166666666666663,
+          "joint_accuracy": 1.0,
+          "abnormal_localization": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "healthy_cycles": {
+            "false_positives": 0,
+            "sample_count": 0
+          }
+        }
+      }
+    },
+    "30": {
+      "overall": {
+        "cycle_count": 2,
+        "by_component": {
+          "cooler": {
+            "labels": [
+              100,
+              20,
+              3
+            ],
+            "sample_count": 2,
+            "macro_f1": 0.3333333333333333,
+            "recalls": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          "valve": {
+            "labels": [
+              100,
+              90,
+              80,
+              73
+            ],
+            "sample_count": 2,
+            "macro_f1": 0.0,
+            "recalls": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "pump": {
+            "labels": [
+              0,
+              1,
+              2
+            ],
+            "sample_count": 2,
+            "macro_f1": 0.3333333333333333,
+            "recalls": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          "accumulator": {
+            "labels": [
+              130,
+              115,
+              100,
+              90
+            ],
+            "sample_count": 2,
+            "macro_f1": 0.25,
+            "recalls": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "mean_macro_f1": 0.22916666666666666,
+        "joint_accuracy": 0.0,
+        "abnormal_localization": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        "healthy_cycles": {
+          "false_positives": 0,
+          "sample_count": 0
+        }
+      },
+      "by_stable_flag": {
+        "0": {
+          "cycle_count": 2,
+          "by_component": {
+            "cooler": {
+              "labels": [
+                100,
+                20,
+                3
+              ],
+              "sample_count": 2,
+              "macro_f1": 0.3333333333333333,
+              "recalls": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "valve": {
+              "labels": [
+                100,
+                90,
+                80,
+                73
+              ],
+              "sample_count": 2,
+              "macro_f1": 0.0,
+              "recalls": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "pump": {
+              "labels": [
+                0,
+                1,
+                2
+              ],
+              "sample_count": 2,
+              "macro_f1": 0.3333333333333333,
+              "recalls": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "accumulator": {
+              "labels": [
+                130,
+                115,
+                100,
+                90
+              ],
+              "sample_count": 2,
+              "macro_f1": 0.25,
+              "recalls": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "confusion_matrix": [
+                [
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          "mean_macro_f1": 0.22916666666666666,
+          "joint_accuracy": 0.0,
+          "abnormal_localization": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091
+          },
+          "healthy_cycles": {
+            "false_positives": 0,
+            "sample_count": 0
+          }
+        }
+      }
+    },
+    "60": {
+      "overall": {
+        "cycle_count": 2,
+        "by_component": {
+          "cooler": {
+            "labels": [
+              100,
+              20,
+              3
+            ],
+            "sample_count": 2,
+            "macro_f1": 0.3333333333333333,
+            "recalls": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          "valve": {
+            "labels": [
+              100,
+              90,
+              80,
+              73
+            ],
+            "sample_count": 2,
+            "macro_f1": 0.16666666666666666,
+            "recalls": [
+              0.0,
+              0.0,
+              0.5,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "pump": {
+            "labels": [
+              0,
+              1,
+              2
+            ],
+            "sample_count": 2,
+            "macro_f1": 0.3333333333333333,
+            "recalls": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          "accumulator": {
+            "labels": [
+              130,
+              115,
+              100,
+              90
+            ],
+            "sample_count": 2,
+            "macro_f1": 0.25,
+            "recalls": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "mean_macro_f1": 0.2708333333333333,
+        "joint_accuracy": 0.5,
+        "abnormal_localization": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "healthy_cycles": {
+          "false_positives": 0,
+          "sample_count": 0
+        }
+      },
+      "by_stable_flag": {
+        "0": {
+          "cycle_count": 2,
+          "by_component": {
+            "cooler": {
+              "labels": [
+                100,
+                20,
+                3
+              ],
+              "sample_count": 2,
+              "macro_f1": 0.3333333333333333,
+              "recalls": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "valve": {
+              "labels": [
+                100,
+                90,
+                80,
+                73
+              ],
+              "sample_count": 2,
+              "macro_f1": 0.16666666666666666,
+              "recalls": [
+                0.0,
+                0.0,
+                0.5,
+                0.0
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "pump": {
+              "labels": [
+                0,
+                1,
+                2
+              ],
+              "sample_count": 2,
+              "macro_f1": 0.3333333333333333,
+              "recalls": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  2
+                ]
+              ]
+            },
+            "accumulator": {
+              "labels": [
+                130,
+                115,
+                100,
+                90
+              ],
+              "sample_count": 2,
+              "macro_f1": 0.25,
+              "recalls": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "confusion_matrix": [
+                [
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          },
+          "mean_macro_f1": 0.2708333333333333,
+          "joint_accuracy": 0.5,
+          "abnormal_localization": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "healthy_cycles": {
+            "false_positives": 0,
+            "sample_count": 0
+          }
+        }
+      }
+    }
+  },
+  "noise": {
+    "seed": 2026,
+    "multiplier": 0.05,
+    "training_channel_std": {
+      "PS1": 16.18993415801473,
+      "PS2": 48.169698833708125,
+      "PS3": 0.9298966271413951,
+      "PS4": 4.538867541935605,
+      "PS5": 0.5238637828834002,
+      "PS6": 0.49969874280797205,
+      "EPS1": 218.01968001379285,
+      "FS1": 3.2187893838475836,
+      "FS2": 0.41456090561886094,
+      "TS1": 7.3116270168616735,
+      "TS2": 6.744661036421969,
+      "TS3": 6.8369787129758555,
+      "TS4": 7.402958468174984,
+      "VS1": 0.0749521527765136
+    }
+  },
+  "alarms": {
+    "precision": 1.0,
+    "recall": 0.8333333333333334,
+    "f1": 0.9090909090909091,
+    "healthy_component_count": 2,
+    "false_alarms": 0,
+    "healthy_component_false_alarm_rate": 0.0,
+    "missed_alarms": 1,
+    "true_alarms_by_first_second": {
+      "30": 4,
+      "60": 1
+    },
+    "correct_first_level_count": 4,
+    "alarm_level_accuracy": 0.8
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "cycle_id": 221,
+    "component": "cooler",
+    "first_seconds": 30,
+    "first_level": 3,
+    "final_level": 3,
+    "updates": []
+  },
+  {
+    "cycle_id": 221,
+    "component": "pump",
+    "first_seconds": 30,
+    "first_level": 2,
+    "final_level": 2,
+    "updates": []
+  },
+  {
+    "cycle_id": 222,
+    "component": "cooler",
+    "first_seconds": 30,
+    "first_level": 3,
+    "final_level": 3,
+    "updates": []
+  },
+  {
+    "cycle_id": 222,
+    "component": "pump",
+    "first_seconds": 30,
+    "first_level": 2,
+    "final_level": 2,
+    "updates": []
+  },
+  {
+    "cycle_id": 222,
+    "component": "valve",
+    "first_seconds": 60,
+    "first_level": 90,
+    "final_level": 90,
+    "updates": []
+  }
+]

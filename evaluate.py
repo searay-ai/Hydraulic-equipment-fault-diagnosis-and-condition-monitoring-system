@@ -19,7 +19,15 @@ from train import TARGET_LEVELS, score_predictions
 
 
 TEST_CYCLES = 559
+TRAIN_CYCLES = 1128
+NOISE_SEED = 2026
 MANIFEST_COLUMNS = ("cycle_id", "source_row", "stable_flag", "split", *TARGET_LEVELS)
+MASKED_CHANNELS = {
+    "clean": (),
+    "mask_fs1": ("FS1",),
+    "mask_fs1_fs2": ("FS1", "FS2"),
+}
+NOISE_MULTIPLIERS = {"noise_005": 0.05, "noise_010": 0.10}
 
 
 def load_test_cycles(path):
@@ -35,8 +43,8 @@ def load_test_cycles(path):
     return test_cycles.set_index("source_row")
 
 
-def iter_test_signals(data_dir, source_rows):
-    """顺序扫描原始文件，每次只把同一个测试周期的 14 路信号转为数组。"""
+def iter_signals(data_dir, source_rows):
+    """顺序扫描原始文件，每次只把同一个指定周期的 14 路信号转为数组。"""
     remaining = set(source_rows)
     with ExitStack() as stack:
         files = {
@@ -59,7 +67,43 @@ def iter_test_signals(data_dir, source_rows):
             yield source_row, signals
             if not remaining:
                 return
-    raise ValueError(f"原始信号缺少测试行号 {sorted(remaining)}")
+    raise ValueError(f"原始信号缺少指定行号 {sorted(remaining)}")
+
+
+def training_channel_std(data_dir, manifest_path):
+    """对训练周期的原始采样点按通道计算总体标准差。"""
+    manifest = pd.read_csv(manifest_path, usecols=["source_row", "split"])
+    source_rows = manifest["source_row"]
+    if not pd.api.types.is_integer_dtype(source_rows) or not source_rows.is_unique or source_rows.lt(0).any():
+        raise ValueError("清单的 source_row 应为不重复的非负整数")
+    train_rows = source_rows.loc[manifest["split"].eq("train")]
+    if len(train_rows) != TRAIN_CYCLES:
+        raise ValueError(f"固定训练集应有 {TRAIN_CYCLES} 个周期，实际有 {len(train_rows)} 个")
+
+    # 合并各周期的样本数、均值和离均差平方和，无需把所有训练波形存入内存。
+    moments = dict.fromkeys(CHANNEL_RATES, (0, 0.0, 0.0))
+    for _, signals in iter_signals(data_dir, train_rows):
+        for channel, samples in signals.items():
+            count, mean, squared_deviations = moments[channel]
+            new_count = count + samples.size
+            delta = float(samples.mean()) - mean
+            squared_deviations += float(samples.var()) * samples.size
+            squared_deviations += delta**2 * count * samples.size / new_count
+            mean += delta * samples.size / new_count
+            moments[channel] = (new_count, mean, squared_deviations)
+    return {
+        channel: float(np.sqrt(squared_deviations / count))
+        for channel, (count, _, squared_deviations) in moments.items()
+    }
+
+
+def add_gaussian_noise(signals, source_row, channel_std, multiplier):
+    """对整周期加噪，按原始行号固定随机序列，供三个前缀和各模型复用。"""
+    rng = np.random.default_rng([NOISE_SEED, source_row])
+    return {
+        channel: signals[channel] + rng.standard_normal(signals[channel].shape) * (multiplier * channel_std[channel])
+        for channel in CHANNEL_RATES
+    }
 
 
 def evaluate_cycle(cycle, signals, bundles, variant):
@@ -221,8 +265,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--variant", choices=SEGMENTS_BY_VARIANT, default="b0")
     parser.add_argument(
-        "--condition", choices=("clean", "mask_fs1"), default="clean",
-        help="clean 使用完整信号，mask_fs1 在整个周期屏蔽 FS1",
+        "--condition", choices=(*MASKED_CHANNELS, *NOISE_MULTIPLIERS), default="clean",
+        help="原始输入、传感器屏蔽，或 0.05/0.10 倍训练标准差的高斯噪声",
     )
     parser.add_argument("--data", type=Path, default=Path("data/raw"))
     parser.add_argument("--manifest", type=Path, default=Path("data/manifest.csv"))
@@ -243,14 +287,25 @@ def main():
         bundles = load_models(args.models, args.variant)
         if args.limit is not None:
             cycles = cycles.head(args.limit)
-        condition_name = "原始输入" if args.condition == "clean" else "屏蔽 FS1"
+        masked_channels = MASKED_CHANNELS.get(args.condition, ())
+        noise_multiplier = NOISE_MULTIPLIERS.get(args.condition)
+        channel_std = None
+        condition_name = f"屏蔽 {'+'.join(masked_channels)}" if masked_channels else "原始输入"
+        if noise_multiplier is not None:
+            condition_name = f"高斯噪声 {noise_multiplier:.2f}σ"
+            print("正在从训练周期计算各通道的标准差。", flush=True)
+            channel_std = training_channel_std(args.data, args.manifest)
         print(f"{args.variant} {condition_name}，待评测测试周期数：{len(cycles)}。", flush=True)
         rows, alarms = [], []
-        for source_row, signals in iter_test_signals(args.data, cycles.index):
-            if args.condition == "mask_fs1":
+        for source_row, signals in iter_signals(args.data, cycles.index):
+            if masked_channels:
                 # 在截取三个前缀前屏蔽整路信号，由已有逻辑补偿缺失特征。
-                signals = signals.copy()
-                signals.pop("FS1")
+                signals = {
+                    channel: samples for channel, samples in signals.items()
+                    if channel not in masked_channels
+                }
+            if channel_std is not None:
+                signals = add_gaussian_noise(signals, source_row, channel_std, noise_multiplier)
             cycle_rows, cycle_alarms = evaluate_cycle(cycles.loc[source_row], signals, bundles, args.variant)
             rows.extend(cycle_rows)
             alarms.extend(cycle_alarms)
@@ -271,6 +326,12 @@ def main():
                 "cycle_count": len(cycles), "limited": args.limit is not None,
                 "diagnosis": {},
             }
+            if channel_std is not None:
+                metrics["noise"] = {
+                    "seed": NOISE_SEED,
+                    "multiplier": noise_multiplier,
+                    "training_channel_std": channel_std,
+                }
             for seconds in OBSERVATION_SECONDS:
                 at_time = predictions.loc[predictions["seconds"].eq(seconds)]
                 metrics["diagnosis"][str(seconds)] = {
