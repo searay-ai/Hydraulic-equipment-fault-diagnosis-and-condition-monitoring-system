@@ -1,0 +1,85 @@
+{
+  "cutoffs_seconds": [
+    10,
+    30
+  ],
+  "replay_speeds": [
+    1,
+    30
+  ],
+  "clock": "simulated",
+  "checks": [
+    {
+      "variant": "b0",
+      "cycle_id": 100,
+      "condition": "clean",
+      "passed": true
+    },
+    {
+      "variant": "b0",
+      "cycle_id": 100,
+      "condition": "mask_fs1",
+      "passed": true
+    },
+    {
+      "variant": "b0",
+      "cycle_id": 101,
+      "condition": "clean",
+      "passed": true
+    },
+    {
+      "variant": "b0",
+      "cycle_id": 101,
+      "condition": "mask_fs1",
+      "passed": true
+    },
+    {
+      "variant": "b1",
+      "cycle_id": 100,
+      "condition": "clean",
+      "passed": true
+    },
+    {
+      "variant": "b1",
+      "cycle_id": 100,
+      "condition": "mask_fs1",
+      "passed": true
+    },
+    {
+      "variant": "b1",
+      "cycle_id": 101,
+      "condition": "clean",
+      "passed": true
+    },
+    {
+      "variant": "b1",
+      "cycle_id": 101,
+      "condition": "mask_fs1",
+      "passed": true
+    },
+    {
+      "variant": "b2",
+      "cycle_id": 100,
+      "condition": "clean",
+      "passed": true
+    },
+    {
+      "variant": "b2",
+      "cycle_id": 100,
+      "condition": "mask_fs1",
+      "passed": true
+    },
+    {
+      "variant": "b2",
+      "cycle_id": 101,
+      "condition": "clean",
+      "passed": true
+    },
+    {
+      "variant": "b2",
+      "cycle_id": 101,
+      "condition": "mask_fs1",
+      "passed": true
+    }
+  ]
+}
