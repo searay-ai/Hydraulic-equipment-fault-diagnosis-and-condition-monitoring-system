@@ -1,0 +1,105 @@
+{
+  "variant": "b0",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "python_version": "3.11.18",
+  "training_fit_seconds_by_budget": {
+    "10": 1.6698517999993783,
+    "30": 1.6393168000004152,
+    "60": 1.6180110000004788
+  },
+  "training_fit_seconds_total": 4.927179600000272,
+  "model_bytes_by_budget": {
+    "10": 2552695,
+    "30": 3292151,
+    "60": 3305143
+  },
+  "model_bytes_total": 9149989,
+  "inference": {
+    "source_rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "by_second": {
+      "10": {
+        "features_ms": {
+          "p50": 2.5224499995601946,
+          "p95": 2.7548250001018455
+        },
+        "prediction_ms": {
+          "p50": 77.81075000002602,
+          "p95": 78.79418999991685
+        },
+        "combined_ms": {
+          "p50": 80.4133500005264,
+          "p95": 81.3575249999758
+        }
+      },
+      "30": {
+        "features_ms": {
+          "p50": 2.6864000001296517,
+          "p95": 2.9278600005909534
+        },
+        "prediction_ms": {
+          "p50": 78.45725000015591,
+          "p95": 80.75297499949556
+        },
+        "combined_ms": {
+          "p50": 81.10859999987952,
+          "p95": 83.43057999982193
+        }
+      },
+      "60": {
+        "features_ms": {
+          "p50": 2.8914499998791143,
+          "p95": 3.4491850002268616
+        },
+        "prediction_ms": {
+          "p50": 77.63039999963439,
+          "p95": 81.56549000032099
+        },
+        "combined_ms": {
+          "p50": 80.65669999996317,
+          "p95": 84.49150000033113
+        }
+      }
+    },
+    "all_three_per_cycle_ms": {
+      "p50": 242.37945000049876,
+      "p95": 246.89025999996375
+    }
+  },
+  "peak_process_rss_bytes": 166330368,
+  "scope": {
+    "training": "four model fits per budget, excluding feature construction and file I/O",
+    "inference": "clean validation cycles; prefix, features and four predictions; excludes file I/O and replay waits",
+    "memory": "peak resident memory of the entire benchmark process"
+  }
+}

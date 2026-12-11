@@ -1,0 +1,26 @@
+﻿[
+    {
+        "variant":  "b0",
+        "samples_per_run":  30,
+        "median_run_p50_ms":  237.22,
+        "median_run_p95_ms":  239.51,
+        "min_run_p95_ms":  238.81,
+        "max_run_p95_ms":  246.89
+    },
+    {
+        "variant":  "b1",
+        "samples_per_run":  30,
+        "median_run_p50_ms":  246.75,
+        "median_run_p95_ms":  250.3,
+        "min_run_p95_ms":  247.57,
+        "max_run_p95_ms":  251.04
+    },
+    {
+        "variant":  "b2",
+        "samples_per_run":  30,
+        "median_run_p50_ms":  243.41,
+        "median_run_p95_ms":  247.47,
+        "min_run_p95_ms":  246.75,
+        "max_run_p95_ms":  248.22
+    }
+]
