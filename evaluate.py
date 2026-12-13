@@ -312,7 +312,12 @@ def main():
         expected_rows = len(cycles) * len(OBSERVATION_SECONDS) * len(TARGET_LEVELS)
         if len(rows) != expected_rows:
             raise ValueError(f"应有 {expected_rows} 条预测，实际有 {len(rows)} 条")
-        predictions = pd.DataFrame(rows)
+        predictions = pd.DataFrame(rows).assign(
+            variant=args.variant,
+            condition=args.condition,
+            missing_channels=json.dumps(list(masked_channels)),
+            missing_channel_count=len(masked_channels),
+        )
         if predictions.duplicated(["cycle_id", "seconds", "component"]).any():
             raise ValueError("有重复的周期、时点和部件预测")
         alarm_keys = {(event["cycle_id"], event["component"]) for event in alarms}
