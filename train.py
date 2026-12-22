@@ -41,18 +41,7 @@ def load_training_table(features_path, manifest_path, feature_columns=FEATURE_CO
 def select_train_and_val(table, target, feature_columns=FEATURE_COLUMNS):
     """返回 X_train、y_train、X_val、y_val，模型输入按固定列顺序排列。"""
     # TODO 1：根据 split 选出训练行和验证行，再分别取输入和标签。
-    #
-    # 1. 新建 train_mask，用 table["split"] == "train" 得到一列 True/False。
-    #    新建 val_mask，用同样的方法选出 split 为 "val" 的行。
-    # 2. 用 table.loc[train_mask] 得到 train_rows，再用 val_mask 得到 val_rows。
-    #    可以用 len() 检查行数。完整清单应有 1128 个训练周期、518 个验证周期。
-    # 3. 新建 feature_names = list(FEATURE_COLUMNS)，用 train_rows[feature_names]
-    #    得到 X_train，用 val_rows[feature_names] 得到 X_val。
-    #    B0 两组输入都有 98 列。用这个列名列表可以避免把 source_row、split
-    #    或部件标签放进模型输入。
-    # 4. 用 train_rows[target] 得到 y_train，用 val_rows[target] 得到 y_val。
-    #    target 例如是 "cooler"，表示从每一组只取冷却器标签。
-    # 5. 按 X_train、y_train、X_val、y_val 的顺序返回，删除下方占位代码。
+
     train_mask = table["split"] == "train"
     val_mask = table["split"] == "val"
     train_rows = table.loc[train_mask]
@@ -72,12 +61,7 @@ def select_train_and_val(table, target, feature_columns=FEATURE_COLUMNS):
 def fit_forest(x_train, y_train):
     """拟合并返回一个随机森林分类器。"""
     # TODO 2：用训练集拟合分类器。
-    #
-    # 1. 新建变量 model，用 RandomForestClassifier 创建模型。第一版可以用
-    #    n_estimators=100，并把 random_state 设为 SPLIT_SEED，便于复现。
-    # 2. 调用 model.fit(X_train, y_train)。X_train 的一行对应一个周期，
-    #    y_train 中同一位置的值是该周期的部件等级。
-    # 3. 返回 model，删除下方占位代码。
+
     model = RandomForestClassifier(n_estimators=100, random_state=SPLIT_SEED)
     model.fit(x_train, y_train)
     return model
@@ -86,15 +70,7 @@ def fit_forest(x_train, y_train):
 def score_predictions(y_val, predictions, levels):
     """返回 Macro-F1、逐等级召回率和混淆矩阵。"""
     # TODO 3：按固定的部件等级顺序计算验证指标。
-    #
-    # 1. 用 f1_score(y_val, predictions, ...) 计算分数并存为 macro_f1。
-    #    传入 labels=levels、average="macro"、zero_division=0。
-    # 2. 用 recall_score 计算召回率，结果存为 recalls。这次用 average=None，
-    #    同样传 labels=levels 和 zero_division=0，得到每个等级各自的召回率。
-    #    例如冷却器的 recalls[0] 对应等级 100。
-    # 3. 用 confusion_matrix 计算 matrix，传入 labels=levels 维持相同顺序。
-    #    矩阵的行是真值，列是预测。例如 matrix[0, 1] 是等级 100 被判为 20 的次数。
-    # 4. 依次返回 macro_f1、recalls、matrix，删除下方占位代码。
+
     macro_f1 = f1_score(y_val, predictions, labels=levels, average="macro", zero_division=0)
     recalls = recall_score(y_val, predictions, labels=levels, average=None, zero_division=0)
     matrix = confusion_matrix(y_val, predictions, labels=levels)

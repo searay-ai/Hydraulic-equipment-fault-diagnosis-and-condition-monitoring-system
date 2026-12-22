@@ -69,25 +69,7 @@ def read_channel_features(path, sample_rate, source_rows, seconds=CYCLE_SECONDS,
     observed_samples = seconds * sample_rate
 
     # TODO 1：一次打开一个传感器文件，提取指定周期的特征。
-    #
-    # 1. 用 set(source_rows) 创建 wanted_rows，方便判断一个行号是否需要读取。
-    #    再创建空字典 features_by_row，用来保存每个目标周期的六项特征。
-    # 2. 用 with path.open(encoding="utf-8") as source 打开文件。写一个
-    #    for 循环遍历 enumerate(source, start=0)，得到 row_index 和 line。
-    #    清单的 source_row 从 0 开始，所以第一行的 row_index 应是 0。
-    #    如果 row_index 不在 wanted_rows 中，用 continue 跳过该行。
-    # 3. 对目标行，用 line.split() 得到 tokens。比较 len(tokens) 和
-    #    expected_samples。点数不同就抛出 ValueError，注明文件名和原始行号。
-    #    参考 features.py 的 load_first_cycle，用 for 循环将 token 转成
-    #    float 并收集到 values，再用 np.asarray(values, dtype=float) 得到 samples。
-    #    如果转换失败，把文件名、原始行号和出错的 token 写进错误信息。
-    # 4. 调用 extract_channel_features(samples, sample_rate)，将返回值存入
-    #    features_by_row[row_index]。这个函数也会拒绝 NaN 和 Inf。
-    #    当字典中的条目数等于 len(wanted_rows) 时，可以用 break 提前结束读取。
-    # 5. 读完后检查所有目标行是否都找到了。可以用
-    #    wanted_rows - features_by_row.keys() 得到缺失的行号。
-    #    如有缺失，抛出带文件名的 ValueError。否则返回 features_by_row。
-    #    写完后删除下面的占位代码。
+
     wanted_rows = set(source_rows)
     features_by_row = {}
     with path.open(encoding = "utf-8") as source:
@@ -123,21 +105,7 @@ def build_feature_rows(data_dir, source_rows, seconds=CYCLE_SECONDS, variant="b0
     segment_count = SEGMENTS_BY_VARIANT[variant]
     stat_columns = stat_columns_for(variant)
     # TODO 2：拼接同一周期的 14 路特征。
-    #
-    # 1. 新建空字典 stats_by_row。遍历 source_rows，每次用 source_row
-    #    作为键，给它单独创建一个空列表，存放该周期的统计特征。
-    # 2. 写 for 循环遍历 CHANNEL_RATES.items()，拿到 channel 和 sample_rate。
-    #    用 data_dir / f"{channel}.txt" 构造 path，然后调用 TODO 1 的
-    #    read_channel_features(path, sample_rate, source_rows) 得到 channel_features。
-    #    把这个调用放在按通道的外层循环里，每个文件就只会打开一次。
-    # 3. 在通道循环内，再写一个 for 遍历 source_rows。用同一个 source_row
-    #    取出 channel_features 中的六项特征，并用 .extend() 把它们加入
-    #    stats_by_row[source_row]。这样各通道特征与 STAT_COLUMNS 的顺序一致。
-    # 4. 处理完所有通道后，创建空列表 feature_rows。遍历 source_rows，
-    #    从 stats_by_row 取出当前周期的 len(STAT_COLUMNS) 个统计量。
-    #    为完整输入追加 len(MISSING_COLUMNS) 个 0，再用 .append() 把
-    #    这一行加入 feature_rows。缺失标记全部放在统计特征之后。
-    # 5. 返回 feature_rows，删除下面的占位代码。
+
     stats_by_row = {}
     for source_row in source_rows:
         stats_by_row[source_row] = []

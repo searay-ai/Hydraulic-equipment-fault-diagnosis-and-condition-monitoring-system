@@ -42,26 +42,7 @@ def load_profile(path):
 def validate_sensor_files(data_dir, expected_cycles):
     """校验 14 路传感器文件。成功时返回 None，发现问题时抛出异常。"""
     # TODO 1：从外到内写三个循环，分别处理通道、文件中的行、行中的值。
-    #
-    # 1. 写一个 for 循环遍历 CHANNEL_RATES.items()。每次取到两个变量：
-    #    channel 是通道名（例如 "PS1"），rate 是每秒采样点数（例如 100）。
-    #    在循环里创建 path，用 data_dir / f"{channel}.txt" 拼出文件路径。
-    #    创建 expected_samples，保存一行应有的采样点数（60 * rate）。
-    # 2. 每打开一个新文件前，将 row_count 初始化为 0，用来数该文件的行。
-    #    参考上面的 load_profile，用 with path.open(...) 打开文件。
-    #    在 with 内写 for 循环，遍历 enumerate(source, start=1)。
-    #    每次取到 line_number（从 1 开始的行号）和 line（这一行的文本）。
-    # 3. 在逐行循环里，让 row_count 加 1，再用 line.split() 得到 tokens。
-    #    每个 token 是一个采样点的字符串。比较 len(tokens) 与 expected_samples。
-    #    如果数量不对，抛出 ValueError，写明通道、行号、实际值和预期值。
-    #    空行分割后长度为 0，也会进入这个检查。
-    # 4. 在逐行循环里再写一个 for 循环遍历 tokens。用 float(token) 得到 value。
-    #    可以用 try/except ValueError 捕获无法转换的文本，补上通道和行号再报错。
-    #    NaN 和 Inf 能被 float 转换，所以还要检查 math.isfinite(value)；
-    #    返回 False 时抛出 ValueError。记得在文件顶部添加 import math。
-    # 5. 读完当前文件后，在逐行循环外、通道循环内比较 row_count 与 expected_cycles。
-    #    不相等就报错。全部通道通过时，函数可以自然结束。
-    #    写完后删除下面这行占位代码。
+
     for channel, rate in CHANNEL_RATES.items():
         path = data_dir / f"{channel}.txt"
         expected_samples = 60 * rate
@@ -100,24 +81,7 @@ def validate_sensor_files(data_dir, expected_cycles):
 def assign_group_splits(profile, seed):
     """返回 {四部件标签元组: 'train' / 'val' / 'test'}。"""
     # TODO 2：先准备组合列表，再把组合映射到三个集合。
-    #
-    # 1. 新建空集合 unique_groups（用 set()）。写 for 循环遍历 profile，
-    #    每次拿到一行 row。用 row[:4] 取前四个标签，再用集合的 .add() 加入。
-    #    例如 (3, 100, 0, 130, 1) 只取 (3, 100, 0, 130)。集合会自动去重。
-    # 2. 对 unique_groups 调用 sorted()，把排序后的列表存为 groups。
-    #    先确认 HEALTHY_GROUP 在列表中，然后用 .remove() 取出它。
-    #    取出前应有 144 个组合，取出后应有 143 个。
-    # 3. 在文件顶部添加 import numpy as np。用 np.random.default_rng(seed)
-    #    创建 rng，再用 rng.permutation(len(groups)) 生成打乱后的索引。
-    #    新建空列表 shuffled_groups。写 for 循环遍历这些索引，每次用
-    #    groups[index] 找到对应的原始组合，再用 .append() 加入新列表。
-    # 4. 用切片得到三个列表：训练 [:86]，验证 [86:115]，测试 [115:]。
-    #    例如 [86:115] 从下标 86 开始、到 115 之前，共 29 个组合。
-    #    在测试列表末尾用 .append() 放回 HEALTHY_GROUP。
-    # 5. 新建空字典 split_by_group（用 {}）。分别遍历三个列表，把当前
-    #    组合 group 作为键，值分别写成 "train"、"val" 或 "test"。
-    #    例如训练循环内可写 split_by_group[group] = "train"。
-    #    最后 return split_by_group，并删除下面这行占位代码。
+
     unique_groups = set()
     for row in profile:
         unique_groups.add(row[:4])

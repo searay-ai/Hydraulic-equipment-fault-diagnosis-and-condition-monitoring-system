@@ -44,22 +44,7 @@ def load_models(model_dir, variant):
 def build_model_input(prefix, bundle, variant):
     """根据已到达的信号构造一行与训练时相同顺序的特征表。"""
     # TODO 1：复用已有特征函数，给缺失的通道使用训练中位数。
-    #
-    # 1. 新建空列表 stats 和 missing_flags，一个存统计量，一个存缺失标记。
-    #    新建 segment_count，值取 SEGMENTS_BY_VARIANT[variant]。
-    #    写 for 循环遍历 CHANNEL_RATES.items()，取到 channel 和 sample_rate。
-    # 2. 用 prefix.get(channel) 取当前前缀 samples。若 samples is None，
-    #    表示该路被屏蔽。用 stat_columns_for(variant) 找出以
-    #    f"{channel}_" 开头的列名，按列名从 bundle["feature_medians"] 取值。
-    #    依次追加到 stats，在 missing_flags 追加 1，最后用 continue 跳到下一路。
-    # 3. 有信号时，先调用 extract_channel_features(samples, sample_rate)。
-    #    如果 segment_count 大于 0，再调用 extract_segment_features()，
-    #    把这一路的全段统计和分段统计合起来，再用 .extend() 加入 stats。
-    #    在 missing_flags 追加 0。prefix 已经按源时间截好，直接计算即可。
-    # 4. 所有通道处理完后，用 stats + missing_flags 得到一行数据。
-    #    创建 pd.DataFrame([这一行], columns=bundle["feature_columns"]) 并返回。
-    #    完整 B0 的形状应为 (1, 98)，屏蔽 FS1 后形状相同。
-    #    写完后删除下面的占位代码。
+
     stats = []
     missing_flags = []
     segment_count = SEGMENTS_BY_VARIANT[variant]
@@ -83,17 +68,7 @@ def build_model_input(prefix, bundle, variant):
 def predict_components(model_input, bundle):
     """返回 {部件: {level: 预测等级, scores: {等级: 得分}}}。"""
     # TODO 2：用当前时长的四个分类器对这一行特征预测。
-    #
-    # 1. 新建空字典 predictions。写 for 循环遍历 bundle["models"].items()。
-    #    每轮取到 component 和 model。
-    # 2. 调用 model.predict(model_input)[0] 得到唯一一行的预测等级，
-    #    用 int() 转成 Python 整数，存成 level。
-    # 3. 调用 model.predict_proba(model_input)[0] 得到这一行的类别得分。
-    #    新建 scores 字典，用 zip(model.classes_, probabilities) 遍历
-    #    每个等级和得分。把等级转成 int、得分转成 float，再存入字典。
-    #    classes_ 与概率列顺序对应，用它给得分配上正确的等级。
-    # 4. 将 {"level": level, "scores": scores} 存到 predictions[component]。
-    #    循环结束后返回 predictions，删除下面的占位代码。
+
     predictions = {}
     for component, model in bundle["models"].items():
         level = int(model.predict(model_input)[0])

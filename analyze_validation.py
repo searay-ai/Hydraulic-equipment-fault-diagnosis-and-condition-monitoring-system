@@ -39,18 +39,7 @@ def load_validation_comparison(prediction_dir):
 def select_error_cases(comparison, limit):
     """返回最多 limit 个不同周期，每行列出一个主要诊断错误。"""
     # TODO：优先找阀的短时正确、长时误判案例，再补充蓄能器误报和其他错误。
-    #
-    # 1. 新建 valve_mask，用 & 连接四个条件，每个条件用括号包起来：
-    #    component 等于 "valve"，true_label 等于 90，pred_10s 等于 true_label，
-    #    pred_60s 不等于 true_label。用 comparison.loc[valve_mask] 得到 valve_cases。
-    # 2. 再创建 accumulator_mask：component 等于 "accumulator"，
-    #    true_label 等于 130，pred_60s 等于 90。筛出 accumulator_cases。
-    # 3. 新建 error_mask，找 60 秒预测与真值不同的记录，筛出 other_cases。
-    #    这批记录在优先案例不足时补足名额。
-    # 4. 用 pd.concat() 依次拼接 valve_cases.head(2)、accumulator_cases.head(2)
-    #    和 other_cases。每类先取两个，默认五个案例里就能观察到不同错误。
-    #    用 .drop_duplicates(subset="source_row") 保留每个周期第一次出现的记录，
-    #    再用 .head(limit) 取前 limit 行并返回。删除下面的占位代码。
+
     component = comparison["component"]
     true_label = comparison["true_label"]
     pred_10s = comparison["pred_10s"]
